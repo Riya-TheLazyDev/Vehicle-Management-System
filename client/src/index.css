@@ -1,5 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
-
 @plugin "tailwindcss-animate";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -31,73 +31,173 @@
 
 @layer base {
   :root {
+    /* Pastel palette tokens */
+    --pastel-pink: #FADADD;
+    --pastel-lavender: #E6D6FF;
+    --pastel-blue: #D6F0FF;
+    --pastel-mint: #DFFFE6;
+    --pastel-peach: #FFE5D4;
+
     --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    --foreground: 250 20% 30%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card-foreground: 250 20% 30%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 262 83% 58%;
+    --popover-foreground: 250 20% 30%;
+    --primary: 270 60% 72%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 30% 95%;
+    --secondary-foreground: 270 30% 40%;
+    --muted: 270 20% 96%;
+    --muted-foreground: 270 10% 55%;
+    --accent: 200 60% 92%;
+    --accent-foreground: 200 50% 35%;
+    --destructive: 350 80% 70%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 30% 90%;
+    --input: 270 30% 96%;
+    --ring: 270 60% 72%;
     --radius: 1rem;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border box-border;
+  }
+  html {
+    font-family: 'Poppins', sans-serif;
   }
   body {
     @apply bg-background text-foreground overflow-x-hidden;
+    background: linear-gradient(
+      160deg,
+      #FCDCE5 0%,
+      #EDD9FF 30%,
+      #D6E8FF 65%,
+      #C8F5F0 100%
+    );
+    min-height: 100vh;
   }
 }
 
-/* Glassmorphism utility */
+/* ─── Glassmorphism ─────────────────────────────────── */
 .glass {
-  @apply bg-white/40 backdrop-blur-md border border-white/20;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
 }
 
-/* Animated Background Blobs */
-@keyframes float {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
+.glass-card {
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(180, 140, 220, 0.10), 0 2px 8px rgba(180, 140, 220, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(180, 140, 220, 0.16), 0 4px 12px rgba(180, 140, 220, 0.10);
 }
 
-.animate-blob {
-  animation: float 20s infinite alternate ease-in-out;
+/* ─── Animated Background Blobs ─────────────────────── */
+@keyframes blob-float-1 {
+  0%   { transform: translate(0px, 0px)   scale(1)    rotate(0deg); }
+  25%  { transform: translate(40px, -60px) scale(1.08) rotate(45deg); }
+  50%  { transform: translate(-30px, 20px) scale(0.95) rotate(90deg); }
+  75%  { transform: translate(20px, 50px)  scale(1.05) rotate(135deg); }
+  100% { transform: translate(0px, 0px)   scale(1)    rotate(180deg); }
+}
+@keyframes blob-float-2 {
+  0%   { transform: translate(0px, 0px)    scale(1)    rotate(0deg); }
+  33%  { transform: translate(-50px, 30px) scale(1.1)  rotate(-60deg); }
+  66%  { transform: translate(20px, -40px) scale(0.92) rotate(-120deg); }
+  100% { transform: translate(0px, 0px)    scale(1)    rotate(-180deg); }
+}
+@keyframes blob-float-3 {
+  0%   { transform: translate(0px, 0px)    scale(1)    rotate(0deg); }
+  20%  { transform: translate(30px, 40px)  scale(1.06) rotate(30deg); }
+  60%  { transform: translate(-20px, -30px) scale(0.96) rotate(100deg); }
+  100% { transform: translate(0px, 0px)    scale(1)    rotate(180deg); }
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+.blob-1 { animation: blob-float-1 28s ease-in-out infinite alternate; }
+.blob-2 { animation: blob-float-2 34s ease-in-out infinite alternate; }
+.blob-3 { animation: blob-float-3 24s ease-in-out infinite alternate; }
+.blob-4 { animation: blob-float-1 38s ease-in-out infinite alternate-reverse; }
+.blob-5 { animation: blob-float-2 30s ease-in-out infinite alternate-reverse; }
+
+/* ─── Pastel Buttons ─────────────────────────────────── */
+.btn-entry {
+  background: linear-gradient(135deg, #ABEFC6 0%, #89D4F5 100%);
+  color: #2D7A5A;
+  box-shadow: 0 8px 24px rgba(137, 212, 245, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-entry:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 32px rgba(137, 212, 245, 0.50);
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+.btn-exit {
+  background: linear-gradient(135deg, #FFC5CE 0%, #FFDBB8 100%);
+  color: #9B3A4E;
+  box-shadow: 0 8px 24px rgba(255, 180, 190, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-exit:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 32px rgba(255, 180, 190, 0.50);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* ─── Sidebar Active Pill ────────────────────────────── */
+.sidebar-active {
+  background: linear-gradient(135deg, rgba(230, 214, 255, 0.85) 0%, rgba(214, 240, 255, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+
+/* ─── Custom Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary/20 rounded-full;
+  background: rgba(200, 170, 240, 0.35);
+  border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-primary/40;
+::-webkit-scrollbar-thumb:hover { background: rgba(200, 170, 240, 0.60); }
+
+/* ─── Page Transition ────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(14px);
 }
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* ─── Utility: Pastel Tag Badges ─────────────────────── */
+.badge-entry {
+  background: #D6F5EB;
+  color: #2D8060;
+}
+.badge-exit {
+  background: #D6EEFF;
+  color: #2060A0;
+}
+.badge-authorized {
+  background: #E6FFE6;
+  color: #2D8040;
+}
+.badge-blacklisted {
+  background: #FFE6E6;
+  color: #A03030;
+}
+
+/* ─── Stat Card Accent Blobs ─────────────────────────── */
+.stat-pink   { background: linear-gradient(135deg, #FADADD, #FFE5D4); }
+.stat-lav    { background: linear-gradient(135deg, #E6D6FF, #D6F0FF); }
+.stat-mint   { background: linear-gradient(135deg, #DFFFE6, #D6F0FF); }
